@@ -1,4 +1,4 @@
-package frc.robot.subsystems;
+package frc.robot.subsystems.swerve;
 
 import static edu.wpi.first.units.Units.Second;
 import static edu.wpi.first.units.Units.Volts;
@@ -6,7 +6,7 @@ import static edu.wpi.first.units.Units.Volts;
 import java.util.function.Supplier;
 
 import org.littletonrobotics.junction.Logger;
-
+import frc.robot.subsystems.swerve.SwerveTelemetry;
 import com.ctre.phoenix6.SignalLogger;
 import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
@@ -42,6 +42,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
     private static final double kSimLoopPeriod = 0.005; // 5 ms
     private Notifier m_simNotifier = null;
     private double m_lastSimTime;
+    private final SwerveTelemetry telemetry = new SwerveTelemetry(this);
 
     private Field2d m_Field = new Field2d();
 
@@ -310,8 +311,9 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
                 m_hasAppliedOperatorPerspective = true;
             });
         }
-        Logger.recordOutput("Swerve/Pose", this.getState().Pose);
+        Logger.recordOutput("Swerve/DirectPose", this.getState().Pose);
         m_Field.setRobotPose(this.getState().Pose);
+        telemetry.log();
         SmartDashboard.putData("Swerve/Field2d", m_Field);
     }
 
